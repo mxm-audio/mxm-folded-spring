@@ -66,7 +66,8 @@ shipped **by the owner's ruling** (2026-09-04). Precedent, sources and measureme
   so above it an oscillation holds and below it one dies, with no band where turning the control
   down leaves it going. `an_oscillation_holds_above_the_threshold_and_dies_below_it`,
   `every_tank_starts_to_sing_at_the_same_point_on_the_control` and
-  `the_two_thresholds_are_far_apart` hold it.
+  `the_two_thresholds_are_far_apart` hold it. Feedback's tooltip names the same point
+  (`feedback_sings_where_its_sentence_says`): move one, move both.
 - When measuring, ask whether the tail is *decaying or holding*, over windows far enough apart to
   tell — never whether it is above a floor
   ([NOTES.md § Two thresholds](NOTES.md#two-thresholds)).

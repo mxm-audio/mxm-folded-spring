@@ -318,7 +318,7 @@ pub fn binding_for<'a>(id: &'static str, p: &'a MxmFoldedSpringParams) -> Bound<
         "tank" => (&p.tank, "Which spring tank; its length sets the sound."),
         "feedback" => (
             &p.feedback,
-            "Feeds the reverb back into itself, longer and darker; past about three quarters it sings.",
+            "Feeds the reverb back into itself, longer and darker; in the last tenth it sings on its own.",
         ),
         other => unreachable!("no binding for parameter `{other}`"),
     };
@@ -375,6 +375,24 @@ mod tests {
                 bound.description
             );
         }
+    }
+
+    /// Feedback's sentence says where the reverb starts to sing, and that is where the mapping puts
+    /// it. It said "past about three quarters" from the day the point moved to 0.9 (2026-09-04)
+    /// until 2026-12-01.
+    #[test]
+    fn feedback_sings_where_its_sentence_says() {
+        let params = MxmFoldedSpringParams::default();
+        let sentence = binding_for("feedback", &params).description;
+        assert!(
+            sentence.contains("in the last tenth it sings"),
+            "{sentence:?}"
+        );
+        assert!(
+            (crate::params::SINGS_AT_CONTROL - 0.9).abs() < 1e-6,
+            "the singing point moved to {}: say so in the sentence",
+            crate::params::SINGS_AT_CONTROL
+        );
     }
 
     /// The caption's decay follows the feedback, because that is what a listener hears.

@@ -10,8 +10,7 @@ standalone effect* rule: the System-100 103 mixer’s spring reverb, with tank a
 Identity, the two parameters, the tank change, presets, the two layouts and the wrapper's own rules
 — activity, Off, parking, the tail. The DSP is
 [`crates/mxm-mono-00-dsp`](https://github.com/mxm-audio/mxm-mono-00/blob/main/crates/mxm-mono-00-dsp/AGENTS.md)'s
-`effects` module, **depended on in place**; the collection plan is `plans/plan-mxm-fx-collection.md`
-in the private archive.
+`effects` module, **depended on in place**.
 
 Shared conventions — nice-plug's API, the preset rules, `process()` realtime rules, the editor
 contract — live in the parent and are not restated here.
